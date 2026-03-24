@@ -2,6 +2,32 @@
 
 Crypto Simulator is a hacker-themed crash trading game inspired by roulette_game.
 
+## Quick Start
+
+### macOS
+
+```bash
+brew install node
+git clone https://github.com/Evren12346/crypto-simulator.git
+cd crypto-simulator && npm install && npm start
+```
+
+### Linux
+
+```bash
+sudo apt update && sudo apt install -y nodejs npm
+git clone https://github.com/Evren12346/crypto-simulator.git
+cd crypto-simulator && npm install && npm start
+```
+
+### Windows (PowerShell)
+
+```powershell
+winget install OpenJS.NodeJS.LTS
+git clone https://github.com/Evren12346/crypto-simulator.git
+cd crypto-simulator; npm install; npm start
+```
+
 ## How it works
 
 1. Enter your position size.
