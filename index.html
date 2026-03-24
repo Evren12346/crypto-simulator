@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crypto Simulator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-glow"></div>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <h1>Crypto Simulator</h1>
+        <p>Inject capital, watch the candle rip, and extract before the rug pull.</p>
+      </div>
+      <div class="topbar-actions">
+        <label class="intensity-wrap" for="intensity-select">
+          Market
+          <select id="intensity-select" class="intensity-select">
+            <option value="safe">Safe</option>
+            <option value="normal" selected>Normal</option>
+            <option value="chaos">Chaos</option>
+          </select>
+        </label>
+        <button id="sound-toggle" class="sound-toggle" type="button">SFX: ON</button>
+        <div class="pill">Black Market Feed</div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="card control-card">
+        <h2>Trade Controls</h2>
+
+        <label for="bet-input">Position Size</label>
+        <input id="bet-input" type="number" min="1" value="10">
+
+        <label for="checkpoint-profile-select">Checkpoint Tier</label>
+        <select id="checkpoint-profile-select" class="checkpoint-select">
+          <option value="conservative">Conservative</option>
+          <option value="standard" selected>Standard</option>
+          <option value="aggressive">Aggressive</option>
+        </select>
+
+        <div class="quick-row">
+          <button class="quick-bet" data-action="plus10">+10</button>
+          <button class="quick-bet" data-action="double">x2</button>
+          <button class="quick-bet" data-action="halfbank">1/2 Wallet</button>
+          <button class="quick-bet" data-action="allin">All In</button>
+        </div>
+
+        <div class="action-row">
+          <button id="start-btn" class="primary">Inject Capital</button>
+          <button id="cashout-btn" class="warn" disabled>Extract Position</button>
+        </div>
+
+        <div class="action-row single-row">
+          <button id="restart-run-btn" class="secondary" type="button">Restart Run</button>
+        </div>
+
+        <div id="checkpoint-status" class="checkpoint-status">Next checkpoint: $150 | Locked-in: $100</div>
+
+        <div class="status-grid">
+          <div class="stat-box">
+            <span>Balance</span>
+            <strong>$<span id="balance">100</span></strong>
+          </div>
+          <div class="stat-box">
+            <span>Open Position</span>
+            <strong>$<span id="current-bet">0</span></strong>
+          </div>
+          <div class="stat-box">
+            <span>Pump Multiplier</span>
+            <strong><span id="multiplier">1.00</span>x</strong>
+          </div>
+          <div class="stat-box">
+            <span>Last Rug Pull</span>
+            <strong><span id="last-crash">-</span></strong>
+          </div>
+        </div>
+
+        <div id="result" class="result-panel">Terminal online. Ready to open a position.</div>
+      </section>
+
+      <section class="card chart-card">
+        <div class="chart-title-row">
+          <h2>Volatility Feed</h2>
+          <span id="chaos-badge" class="chaos-badge" aria-live="polite">CHAOS LIVE</span>
+        </div>
+        <div class="multiplier-track">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+        <div class="marker-row">
+          <span>1x</span>
+          <span>2x</span>
+          <span>3x</span>
+          <span>4x+</span>
+        </div>
+        <p class="note">The coin pumps in real time. If the rug pull hits before extraction, position is liquidated.</p>
+      </section>
+
+      <section class="card right-card">
+        <h2>Session Intel</h2>
+        <div class="stats-list">
+          <div>Trades Executed: <span id="rounds">0</span></div>
+          <div>Successful Exits: <span id="wins">0</span></div>
+          <div>Liquidations: <span id="losses">0</span></div>
+          <div>Hot Streak: <span id="streak">0</span></div>
+          <div>Peak Wallet: $<span id="top-balance">100</span></div>
+        </div>
+
+        <h3>Market News</h3>
+        <div class="news-box">
+          <div class="news-active">Active Event: <span id="active-event">None</span></div>
+          <div id="news-feed" class="news-feed"></div>
+        </div>
+
+        <h3>Trade Log</h3>
+        <div id="history" class="history-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

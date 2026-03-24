@@ -1,0 +1,37 @@
+{
+  "name": "crypto-simulator",
+  "version": "0.1.0",
+  "description": "Crypto Simulator - hacker-themed crash trading game",
+  "main": "electron-main.js",
+  "scripts": {
+    "start": "electron .",
+    "desktop": "electron .",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^26.0.0",
+    "electron-builder": "^24.6.0"
+  },
+  "author": "Your Name <you@example.com>",
+  "homepage": "https://example.com",
+  "build": {
+    "appId": "com.cryptosimulator.app",
+    "productName": "Crypto Simulator",
+    "files": [
+      "**/*"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "linux": {
+      "target": ["AppImage", "deb"],
+      "category": "Game"
+    },
+    "mac": {
+      "target": ["dmg"]
+    },
+    "win": {
+      "target": ["nsis"]
+    }
+  }
+}
