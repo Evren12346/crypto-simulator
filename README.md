@@ -2,6 +2,21 @@
 
 Crypto Simulator is a hacker-themed crash trading game inspired by roulette_game.
 
+## Standard Run (Local Workspace)
+
+From this folder:
+
+```bash
+npm install
+./launch.sh
+```
+
+Manual desktop launch equivalent:
+
+```bash
+npm run desktop
+```
+
 ## Quick Start
 
 ### macOS
